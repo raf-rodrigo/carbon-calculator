@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculadora de consumo de CO2 por meio de transporte">
+  <title>Calculadora de CO2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-badge" aria-hidden="true">🍃</div>
+    <div>
+      <p class="eyebrow">Sustentabilidade em foco</p>
+      <h1>Calculadora de consumo de CO2</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card step" id="step-route" aria-labelledby="route-title">
+      <div class="step-header">
+        <span class="step-number">1</span>
+        <h2 id="route-title">Origem e destino</h2>
+      </div>
+      <p class="step-description">Selecione a origem e o destino para liberar a etapa seguinte.</p>
+      <div class="form-grid">
+        <label for="origin">
+          Origem
+          <select id="origin" name="origin" required>
+            <option value="">Selecione uma origem</option>
+            <option value="sao-paulo">São Paulo</option>
+            <option value="rio-de-janeiro">Rio de Janeiro</option>
+            <option value="belo-horizonte">Belo Horizonte</option>
+            <option value="curitiba">Curitiba</option>
+            <option value="brasilia">Brasília</option>
+            <option value="salvador">Salvador</option>
+            <option value="recife">Recife</option>
+            <option value="fortaleza">Fortaleza</option>
+          </select>
+        </label>
+
+        <label for="destination">
+          Destino
+          <select id="destination" name="destination" required>
+            <option value="">Selecione um destino</option>
+            <option value="sao-paulo">São Paulo</option>
+            <option value="rio-de-janeiro">Rio de Janeiro</option>
+            <option value="belo-horizonte">Belo Horizonte</option>
+            <option value="curitiba">Curitiba</option>
+            <option value="brasilia">Brasília</option>
+            <option value="salvador">Salvador</option>
+            <option value="recife">Recife</option>
+            <option value="fortaleza">Fortaleza</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="card step is-hidden" id="step-distance" aria-labelledby="distance-title" hidden>
+      <div class="step-header">
+        <span class="step-number">2</span>
+        <h2 id="distance-title">Distância</h2>
+      </div>
+      <p class="step-description">Informe a distância entre os pontos selecionados.</p>
+      <label for="distance">
+        Distância em km
+        <input type="number" id="distance" name="distance" min="1" step="0.1" placeholder="Ex.: 320">
+      </label>
+    </section>
+
+    <section class="card step is-hidden" id="step-transport" aria-labelledby="transport-title" hidden>
+      <div class="step-header">
+        <span class="step-number">3</span>
+        <h2 id="transport-title">Meios de transporte</h2>
+      </div>
+      <p class="step-description">Escolha os meios de transporte que serão comparados.</p>
+      <div class="transport-list">
+        <label class="transport-option" for="bike">
+          <input type="radio" id="bike" name="transport" value="bike">
+          <span class="transport-emoji" aria-hidden="true">🚲</span>
+          <span>Bicicleta</span>
+        </label>
+
+        <label class="transport-option" for="car">
+          <input type="radio" id="car" name="transport" value="car">
+          <span class="transport-emoji" aria-hidden="true">🚗</span>
+          <span>Carro</span>
+        </label>
+
+        <label class="transport-option" for="bus">
+          <input type="radio" id="bus" name="transport" value="bus">
+          <span class="transport-emoji" aria-hidden="true">🚌</span>
+          <span>Ônibus</span>
+        </label>
+
+        <label class="transport-option" for="truck">
+          <input type="radio" id="truck" name="transport" value="truck">
+          <span class="transport-emoji" aria-hidden="true">🚚</span>
+          <span>Caminhão</span>
+        </label>
+
+        <label class="transport-option" for="airplane">
+          <input type="radio" id="airplane" name="transport" value="airplane">
+          <span class="transport-emoji" aria-hidden="true">✈️</span>
+          <span>Avião</span>
+        </label>
+      </div>
+
+      <button type="button" id="calculate-button" class="primary-button" disabled>
+        Calcular consumo de carbono
+      </button>
+    </section>
+
+    <section class="card step is-hidden" id="step-results" aria-labelledby="results-title" hidden>
+      <div class="step-header">
+        <span class="step-number">4</span>
+        <h2 id="results-title">Comparações</h2>
+      </div>
+      <p class="step-description">As comparações entre os meios de transporte aparecerão aqui após o cálculo.</p>
+      <div id="results" class="results-empty" aria-live="polite">
+        Selecione origem, destino, distância e meios de transporte para ver o resultado.
+      </div>
+      <button type="button" id="compare-button" class="secondary-button" hidden disabled>
+        Comparar com outros meios de transporte
+      </button>
+      <div id="comparison-results" class="results-empty results-comparison" aria-live="polite" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Desenvolvido em 27 de maio de 2026 por Rafael Rodrigo.</p>
+  </footer>
+</body>
+</html>
