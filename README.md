@@ -1,6 +1,6 @@
 # Calculadora de CO2
 
-Projeto em desenvolvimento para calcular o consumo de CO2 em diferentes meios de transporte, com foco em comparar o impacto entre bicicleta, carro, ônibus, caminhão e avião. A proposta é mostrar o consumo estimado, o crédito de carbono necessário e a comparação entre as opções de viagem.
+Projeto em desenvolvimento para calcular o consumo de CO2 em diferentes meios de transporte, com foco em comparar o impacto entre bicicleta, carro, ônibus, caminhão e avião. O projeto foi realizado em conjunto com o desenvolvedor e comigo, com a proposta de mostrar o consumo estimado, o crédito de carbono necessário e a comparação entre as opções de viagem.
 
 # Interação
 
